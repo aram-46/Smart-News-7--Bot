@@ -1,11 +1,61 @@
-<div align="center">
+# جستجوی هوشمند اخبار (Smart News Search)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+این یک ابزار پیشرفته تحت وب برای جستجو، تحلیل و مدیریت هوشمند اخبار است که از قدرت هوش مصنوعی Gemini بهره می‌برد.
 
-  <h1>Built with AI Studio</h2>
+## پیش‌نیازها
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- [Node.js](https://nodejs.org/) (نسخه 18 یا بالاتر)
+- یک کلید API از [Google AI Studio](https://aistudio.google.com/app/apikey) برای استفاده از Gemini.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 🚀 راه‌اندازی سریع (اجرای محلی)
 
-</div>
+برای اجرای برنامه روی کامپیوتر خود، لطفاً مراحل زیر را **به ترتیب** دنبال کنید.
+
+### قدم اول: نصب وابستگی‌ها (بسیار مهم)
+
+این **مهم‌ترین و اولین قدم** است. این دستور تمام ابزارها و کتابخانه‌های لازم برای پروژه، از جمله React و `esbuild` (ابزار ساخت برنامه) را دانلود و نصب می‌کند. ترمینال خود را در پوشه پروژه باز کرده و دستور زیر را اجرا کنید:
+
+```bash
+npm install
+```
+
+### قدم دوم: تنظیم کلید API
+
+این برنامه برای ارتباط با هوش مصنوعی Gemini به یک کلید API نیاز دارد.
+
+- **برای ویندوز (Command Prompt):**
+  ```cmd
+  set API_KEY=YOUR_API_KEY_HERE
+  ```
+
+- **برای ویندوز (PowerShell):**
+  ```powershell
+  $env:API_KEY="YOUR_API_KEY_HERE"
+  ```
+
+- **برای macOS و Linux:**
+  ```bash
+  export API_KEY=YOUR_API_KEY_HERE
+  ```
+
+**مهم:** `YOUR_API_KEY_HERE` را با کلید API واقعی که از Google AI Studio دریافت کرده‌اید، جایگزین کنید. این دستور را باید در همان ترمینالی که قصد اجرای برنامه را دارید، وارد کنید.
+
+### قدم سوم: اجرای سرور توسعه
+
+پس از نصب وابستگی‌ها و تنظیم کلید، دستور زیر را برای اجرای برنامه وارد کنید:
+
+```bash
+npm run dev
+```
+
+برنامه شما اکنون روی آدرس `http://localhost:3000` در دسترس خواهد بود. سرور توسعه به صورت خودکار با هر تغییری که در کدها ذخیره کنید، صفحه را رفرش می‌کند.
+
+---
+
+## عیب‌یابی خطاهای رایج
+
+### خطای `'esbuild' is not recognized as an internal or external command`
+
+- **علت:** این خطا به این معنی است که ابزار `esbuild` که برای ساخت و اجرای پروژه ضروری است، پیدا نشده. این مشکل تقریباً همیشه زمانی رخ می‌دهد که شما فراموش کرده باشید قبل از `npm run dev`، دستور `npm install` را اجرا کنید.
+
+- **راه حل:** سرور را متوقف کرده و دستور `npm install` را اجرا کنید. این کار `esbuild` را در پوشه `node_modules` پروژه شما دانلود می‌کند و آن را برای اسکریپت `npm run dev` قابل دسترس می‌سازد. پس از اتمام نصب، می‌توانید دوباره `npm run dev` را اجرا کنید و مشکل حل خواهد شد.
